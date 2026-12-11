@@ -1,4 +1,4 @@
-// A tiny epitaph for work that never got saved, delivered in one breath.
+// A tiny epitaph for work that never got saved — one line, delivered in a single breath before the session ends.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const epitaph =
