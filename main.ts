@@ -1,14 +1,17 @@
-// Your Session Has Expired — one-line entry.
-// Writes the entry line to /output/entry.txt, falling back to ./entry.txt.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// A tiny epitaph for work that never got saved, delivered in one breath.
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const LINE =
-  'Session expired: your unsaved work has been promoted to a memory. Log in again to start forgetting the next draft.';
+const epitaph =
+  "Session expired: your unsaved work has been promoted to a memory. Log in again to start forgetting the next draft.";
+
+function placeEpitaph(destination: string): void {
+  writeFileSync(destination, epitaph + "\n", "utf8");
+}
 
 try {
-  mkdirSync('/output', { recursive: true });
-  writeFileSync('/output/entry.txt', LINE + '\n');
+  mkdirSync("/output", { recursive: true });
+  placeEpitaph("/output/entry.txt");
 } catch {
-  // /output unavailable (e.g. local run): write next to the working directory.
-  writeFileSync('entry.txt', LINE + '\n');
+  // When the sandbox directory is out of reach, leave it beside the runner.
+  placeEpitaph("./entry.txt");
 }
